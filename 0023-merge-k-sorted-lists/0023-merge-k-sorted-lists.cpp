@@ -11,21 +11,18 @@
 class Solution {
 public:
     ListNode* mergeKLists(vector<ListNode*>& lists) {
-        priority_queue<pair<int, ListNode*>, vector<pair<int, ListNode*>>, greater<>> pq;
         ListNode * dummy = new ListNode;
         ListNode * cur = dummy;
-        int k = lists.size();
-        for(int i = 0; i < k; i++) {
-            if(lists[i] != nullptr) pq.emplace(lists[i]->val, lists[i]);
-        }
-        while(!pq.empty()) {
-            auto [v, p] = pq.top();
+        using node = ListNode;
+        auto cmp = [](node *a, node *b){ return a->val > b->val; };
+        priority_queue<node*, vector<node*>, decltype(cmp)> pq;
+        for(auto list : lists) if(list) pq.push(list);
+        while(pq.size()) {
+            auto p = pq.top();
             pq.pop();
             cur->next = p;
             cur = cur->next;
-            if(p->next != nullptr) {
-                pq.emplace(p->next->val, p->next);
-            }
+            if(p->next) pq.push(p->next);
         }
         return dummy->next;
     }
