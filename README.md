@@ -785,4 +785,8 @@
 |  |
 | ------- |
 | [1071-greatest-common-divisor-of-strings](https://github.com/oplushappy/leetcode/tree/master/1071-greatest-common-divisor-of-strings) |
+## Tournament Sort
+|  |
+| ------- |
+| [0023-merge-k-sorted-lists](https://github.com/oplushappy/leetcode/tree/master/0023-merge-k-sorted-lists) |
 <!---LeetCode Topics End-->
