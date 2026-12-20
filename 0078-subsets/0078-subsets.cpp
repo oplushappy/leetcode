@@ -1,19 +1,20 @@
 class Solution {
 public:
     vector<vector<int>> subsets(vector<int>& nums) {
-        vector<vector<int>> res;
-        vector<int> subset;
         int n = nums.size();
-        auto backtrack = [&](auto self, int lower) {
-            if(subset.size() > nums.size()) return;
-            res.push_back(subset);
+        vector<vector<int>> ans;
+        vector<int> comb;
+        auto backtracking = [&](auto &self, int lower)->void {
+            if(comb.size() <= n) {
+                ans.push_back(comb);
+            }
             for(int i = lower; i < n; i++) {
-                subset.push_back(nums[i]);
+                comb.push_back(nums[i]);
                 self(self, i + 1);
-                subset.pop_back();
+                comb.pop_back();
             }
         };
-        backtrack(backtrack, 0);
-        return res;
+        backtracking(backtracking, 0);
+        return ans;
     }
 };
