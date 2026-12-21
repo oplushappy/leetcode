@@ -1,28 +1,22 @@
 class Solution {
 public:
     vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
-        vector<vector<int>> res;
+        vector<vector<int>> ans;
         vector<int> comb;
         int n = candidates.size();
-        auto backtrack = [&](auto &self, int pos, int sum) {
-            if(sum == target) {
-                res.push_back(comb);
+        auto backtracking = [&](auto &self, int remain, int lower) {
+            if(remain == 0) {
+                ans.push_back(comb);
                 return;
             }
-
-            if(sum > target) return;
-            if(pos >= n) return;
-
-            comb.push_back(candidates[pos]);
-            self(self, pos, sum + candidates[pos]);
-            comb.pop_back();
-
-            self(self, pos + 1, sum);
-
-            return;
+            for(int i = lower; i < n; i++) {
+                if(remain < candidates[i]) continue;
+                comb.push_back(candidates[i]);
+                self(self, remain - candidates[i], i);
+                comb.pop_back();
+            }
         };
-
-        backtrack(backtrack, 0, 0);
-        return res;
+        backtracking(backtracking, target, 0);
+        return ans;
     }
 };
