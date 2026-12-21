@@ -10,11 +10,11 @@ public:
                 ans.push_back(comb);
                 return;
             }
-            vector<int> used(51);
+            int last = 0;
             for(int i = lower; i < n; i++) {
-                if(used[ candidates[i] ]) continue;
+                if(last == candidates[i]) continue;
                 if(sum + candidates[i] > target) continue;
-                used[ candidates[i] ] = true;
+                last = candidates[i];
                 comb.push_back(candidates[i]);
                 self(self, sum + candidates[i], i + 1);
                 comb.pop_back();
