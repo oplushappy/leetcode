@@ -1,28 +1,22 @@
 class Solution {
 public:
     vector<vector<int>> permute(vector<int>& nums) {
-        vector<vector<int>> res;
-        vector<int> tmp;
-
+        vector<vector<int>> ans;
+        vector<int> permutation;
         int n = nums.size();
-        auto visited = vector(n, false);
-        auto backtrack = [&](auto &self) {
-            if(tmp.size() == n) {
-                res.push_back(tmp);
+        auto backtracking = [&](auto &self) {
+            if(permutation.size() == n) {
+                ans.push_back(permutation);
                 return;
             }
             for(int i = 0; i < n; i++) {
-                if(visited[i]) continue;
-                visited[i] = true;
-                tmp.push_back(nums[i]);
-
+                if(find(permutation.begin(), permutation.end(), nums[i]) != permutation.end()) continue;
+                permutation.push_back(nums[i]);
                 self(self);
-
-                visited[i] = false;
-                tmp.pop_back();
+                permutation.pop_back();
             }
         };
-        backtrack(backtrack);
-        return res;
+        backtracking(backtracking);
+        return ans;
     }
 };
