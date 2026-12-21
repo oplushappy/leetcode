@@ -7,20 +7,19 @@ public:
         vector<string> ans;
         int n = digits.size();
         string s;
-        auto backtracking = [&](auto &self, int layer) {
+        auto backtracking = [&](auto &self) {
             if(s.size() == n) {
                 ans.push_back(s);
                 return;
             }
-            if(layer >= n) return;
-            string tmp = telephone[digits[layer] - '0'];
-            for(auto c : tmp) {
+            int d = digits[ s.size() ] - '0';
+            for(auto c : telephone[d]) {
                 s.push_back(c);
-                self(self, layer + 1);
+                self(self);
                 s.pop_back();
             }
         };
-        backtracking(backtracking, 0);
+        backtracking(backtracking);
         return ans;
     }
 };
