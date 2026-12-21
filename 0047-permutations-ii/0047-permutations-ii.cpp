@@ -7,14 +7,16 @@ public:
         vector<int> used(n);
         auto backtracking = [&](auto &self) {
             if(perm.size() == n) {
-                if(find(ans.begin(), ans.end(), perm) != ans.end()) return;
                 ans.push_back(perm);
                 return;
             }
+            vector<int> used2(21);
             for(int i = 0; i < n; i++) {
                 if(used[i]) continue;
-                perm.push_back(nums[i]);
+                if(used2[ nums[i] + 10 ]) continue;
                 used[i] = true;
+                used2[ nums[i] + 10 ] = true;
+                perm.push_back(nums[i]);
                 self(self);
                 perm.pop_back();
                 used[i] = false;
