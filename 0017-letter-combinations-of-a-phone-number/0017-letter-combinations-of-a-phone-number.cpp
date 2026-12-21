@@ -1,29 +1,26 @@
 class Solution {
 public:
-    vector<string> m = {
-        "",
-        "",
-        "abc", "def",
-        "ghi", "jkl", "mno",
-        "pqrs", "tuv", "wxyz"
+    vector<string> telephone = {
+        "", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"
     };
     vector<string> letterCombinations(string digits) {
-        vector<string> res;
-        string tmp;
+        vector<string> ans;
         int n = digits.size();
-        auto backtrack = [&](auto &self, int pos) {
-            if(tmp.size() == n) {
-                res.push_back(tmp);
+        string s;
+        auto backtracking = [&](auto &self, int layer) {
+            if(s.size() == n) {
+                ans.push_back(s);
+                return;
             }
-            if(pos >= n) return;
-            int mP = digits[pos] - '0'; 
-            for(auto c : m[mP]) {
-                tmp += c;
-                self(self, pos + 1);
-                tmp.pop_back();
+            if(layer >= n) return;
+            string tmp = telephone[digits[layer] - '0'];
+            for(auto c : tmp) {
+                s.push_back(c);
+                self(self, layer + 1);
+                s.pop_back();
             }
-        }; 
-        backtrack(backtrack, 0);
-        return res;
+        };
+        backtracking(backtracking, 0);
+        return ans;
     }
 };
