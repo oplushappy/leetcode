@@ -12,6 +12,7 @@
 | [0031-next-permutation](https://github.com/oplushappy/leetcode/tree/master/0031-next-permutation) |
 | [0033-search-in-rotated-sorted-array](https://github.com/oplushappy/leetcode/tree/master/0033-search-in-rotated-sorted-array) |
 | [0036-valid-sudoku](https://github.com/oplushappy/leetcode/tree/master/0036-valid-sudoku) |
+| [0037-sudoku-solver](https://github.com/oplushappy/leetcode/tree/master/0037-sudoku-solver) |
 | [0039-combination-sum](https://github.com/oplushappy/leetcode/tree/master/0039-combination-sum) |
 | [0040-combination-sum-ii](https://github.com/oplushappy/leetcode/tree/master/0040-combination-sum-ii) |
 | [0042-trapping-rain-water](https://github.com/oplushappy/leetcode/tree/master/0042-trapping-rain-water) |
@@ -117,6 +118,7 @@
 |  |
 | ------- |
 | [0036-valid-sudoku](https://github.com/oplushappy/leetcode/tree/master/0036-valid-sudoku) |
+| [0037-sudoku-solver](https://github.com/oplushappy/leetcode/tree/master/0037-sudoku-solver) |
 | [0048-rotate-image](https://github.com/oplushappy/leetcode/tree/master/0048-rotate-image) |
 | [0054-spiral-matrix](https://github.com/oplushappy/leetcode/tree/master/0054-spiral-matrix) |
 | [0073-set-matrix-zeroes](https://github.com/oplushappy/leetcode/tree/master/0073-set-matrix-zeroes) |
@@ -142,6 +144,7 @@
 | [0003-longest-substring-without-repeating-characters](https://github.com/oplushappy/leetcode/tree/master/0003-longest-substring-without-repeating-characters) |
 | [0017-letter-combinations-of-a-phone-number](https://github.com/oplushappy/leetcode/tree/master/0017-letter-combinations-of-a-phone-number) |
 | [0036-valid-sudoku](https://github.com/oplushappy/leetcode/tree/master/0036-valid-sudoku) |
+| [0037-sudoku-solver](https://github.com/oplushappy/leetcode/tree/master/0037-sudoku-solver) |
 | [0049-group-anagrams](https://github.com/oplushappy/leetcode/tree/master/0049-group-anagrams) |
 | [0073-set-matrix-zeroes](https://github.com/oplushappy/leetcode/tree/master/0073-set-matrix-zeroes) |
 | [0105-construct-binary-tree-from-preorder-and-inorder-traversal](https://github.com/oplushappy/leetcode/tree/master/0105-construct-binary-tree-from-preorder-and-inorder-traversal) |
@@ -595,6 +598,7 @@
 | ------- |
 | [0017-letter-combinations-of-a-phone-number](https://github.com/oplushappy/leetcode/tree/master/0017-letter-combinations-of-a-phone-number) |
 | [0022-generate-parentheses](https://github.com/oplushappy/leetcode/tree/master/0022-generate-parentheses) |
+| [0037-sudoku-solver](https://github.com/oplushappy/leetcode/tree/master/0037-sudoku-solver) |
 | [0039-combination-sum](https://github.com/oplushappy/leetcode/tree/master/0039-combination-sum) |
 | [0040-combination-sum-ii](https://github.com/oplushappy/leetcode/tree/master/0040-combination-sum-ii) |
 | [0046-permutations](https://github.com/oplushappy/leetcode/tree/master/0046-permutations) |
@@ -804,4 +808,12 @@
 |  |
 | ------- |
 | [0169-majority-element](https://github.com/oplushappy/leetcode/tree/master/0169-majority-element) |
+## Algorithm X
+|  |
+| ------- |
+| [0037-sudoku-solver](https://github.com/oplushappy/leetcode/tree/master/0037-sudoku-solver) |
+## Dancing Links
+|  |
+| ------- |
+| [0037-sudoku-solver](https://github.com/oplushappy/leetcode/tree/master/0037-sudoku-solver) |
 <!---LeetCode Topics End-->
