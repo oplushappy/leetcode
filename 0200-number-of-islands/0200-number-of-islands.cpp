@@ -1,32 +1,35 @@
 class Solution {
+    vector<pair<int, int>> dirs = {{-1, 0}, {1, 0}, {0, 1}, {0, -1}};
 public:
-    vector<pair<int, int>> dirs = {
-        {-1, 0}, {1, 0}, {0, -1}, {0, 1}
-    };
-
     int numIslands(vector<vector<char>>& grid) {
-        auto inside = [&](int x, int y) {
-            return x >= 0 && x < grid.size() && y >= 0 && y < grid[0].size();
-        };
-        auto dfs = [&](auto &self, int x, int y) -> void {
-            for(auto [dx, dy] : dirs) {
-                int ddx = x + dx, ddy = y + dy;
-                if(!inside(ddx, ddy)) continue;
-                if(grid[ddx][ddy] == '0') continue;
-                grid[ddx][ddy] = '0';
-                self(self, ddx, ddy);
-            }
-            return;
-        };
-        int cnt = 0;
-        for(int i = 0; i < grid.size(); i++) {
-            for(int j = 0; j < grid[0].size(); j++) {
-                if(grid[i][j] == '1') {
-                    dfs(dfs, i, j);
-                    cnt++;
+        int m = grid.size(), n = grid[0].size();
+        vector<vector<bool>> visited(m, vector<bool>(n, false));
+        queue<pair<int, int>> q;
+        auto dfs = [&](auto &self, int x, int y) {
+            q.emplace(x, y);
+            visited[x][y] = true;
+            while(q.size()) {
+                auto [x, y] = q.front();
+                q.pop();
+                for(auto [dx, dy] : dirs) {
+                    int ddx = x + dx, ddy = y + dy;
+                    if(ddx < 0 || ddx >= m || ddy < 0 || ddy >= n) continue;
+                    if(grid[ddx][ddy] == '0') continue;
+                    if(visited[ddx][ddy]) continue;
+                    q.emplace(ddx, ddy);
+                    visited[ddx][ddy] = true;
                 }
             }
+        };
+        int ans = 0;
+        for(int i = 0; i < m; i++) {
+            for(int j = 0; j < n; j++) {
+                if(grid[i][j] == '0') continue;
+                if(visited[i][j]) continue;
+                ans += 1;
+                dfs(dfs, i, j);
+            }
         }
-        return cnt;
+        return ans;
     }
 };
